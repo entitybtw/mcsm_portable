@@ -82,7 +82,7 @@ A `font` argument of nil means the built-in font. `x, y` are the top left of the
 
 | Call | What |
 |---|---|
-| `intraFont.load(path, [size=11])` | `.ttf`, `.otf` (at `size`, at most 30) or `.pgf` |
+| `intraFont.load(path, [size=11], [nohint])` | `.ttf`, `.otf` (at `size`, at most 30) or `.pgf`. `nohint` keeps the fractional coverage of an outline (no FreeType auto-hinter): a pixel-art font drawn on the grid of the screen needs it, or the hinting snaps the cells |
 | `intraFont.unload(font)` | |
 | `intraFont.print(x, y, text, [color], [font], [size=1], [angle], [linear], [align])` | `size` is a scale |
 | `intraFont.printColumn(x, y, text, width, [color], [font], [size=1], [align], [linear], [scroll])` | Wraps at `width`, or scrolls |

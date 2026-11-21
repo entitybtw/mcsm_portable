@@ -5,8 +5,9 @@ require("easy")
 dofile("assets/misc/lang.lua")
 getlang()
 -- Fonts depend on the chosen language:
---   en/es/pt (latin) : minecraft (with cyrillic) UI + pexico subtitles
---   ru/uk   (cyrilic): unifont for both
+--   en/es/pt/de (latin): mcgrid12.ttf at 12 px (the 12 px design on whole pixels) for
+--                       the UI, minecraft.ttf at 16 px for the subtitles
+--   ru/uk   (cyrilic):   unifont for both
 applyFonts(lang)
 -- The interface strings: English (assets/langs/en/ui_strings.lua) under those
 -- of the language (assets/langs/<language>/ui_strings.lua), so a key a

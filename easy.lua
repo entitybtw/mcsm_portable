@@ -122,7 +122,9 @@ function PMP.playExt(path, stopButton, getPointer, subsPath, fontPath, fontSize,
 	end
 
 	local fontSizeNow = (type(fontSize) == "number" and fontSize > 0) and fontSize or 1.0
-	local nativeFontPx = 14  -- pexico загружен на 14px
+	-- The size the subtitle font was loaded at (lang.lua): the subtitles are
+	-- drawn at its own size and the lines are spaced by it.
+	local nativeFontPx = subs_px or 14
 	local subsEnabledNow = subsControl ~= false
 
 	if subs_font then
