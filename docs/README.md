@@ -22,6 +22,7 @@ A fan port of Minecraft: Story Mode season 1 to the PSP, built on the interactiv
 | `assets/misc/` | Screens and helpers: `lang.lua`, `savefiles.lua`, `pause*.lua`, `settings.lua`, `title.lua`, `intro.lua`, ... |
 | `assets/video/episodeN/` | Videos, `start.lua` (setup questions), `episodeN.lua` (the story) |
 | `assets/langs/<code>/` | A language: strings and subtitles |
+| `assets/*.ttf`, `assets/licenses/` | The three fonts of the game and their terms: [FONTS.md](../assets/FONTS.md) |
 | `assets/ui/` | Menu art |
 
 Git-ignored: `assets/saves/`, `tools/` (asset build scripts and their sources), `work/` (long tasks), `docs/NEXT.md` (the open work of the maintainer, kept local).
