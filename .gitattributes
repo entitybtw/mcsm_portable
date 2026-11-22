@@ -14,3 +14,7 @@ assets/**/*.wav filter=lfs diff=lfs merge=lfs -text
 *.prx filter=lfs diff=lfs merge=lfs -text
 *.elf filter=lfs diff=lfs merge=lfs -text
 assets/** filter=lfs diff=lfs merge=lfs -text
+# Docs and licence texts stay plain text: they are read in the tree, and a
+# pointer of LFS is not.
+assets/**/*.md filter= diff= merge= text
+assets/**/*.txt filter= diff= merge= text
