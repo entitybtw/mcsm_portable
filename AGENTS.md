@@ -4,7 +4,7 @@ A fan port to the PSP: the episodes are videos, the story and menus are Lua. Sta
 
 ## Talking to the maintainer
 
-- Answer in **Russian**. Code, comments, commit messages and docs stay in English.
+- Answer in the language the maintainer writes in. Code, comments, commit messages and docs stay in English.
 - Report honestly: what is done, what is not, what was checked and how.
 
 ## Docs
