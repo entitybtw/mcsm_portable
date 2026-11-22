@@ -112,6 +112,7 @@ Notes:
 ### The emulator is not the PSP
 
 - PPSSPP hides races and timing. A video frozen on its last frame never showed in the emulator.
+- A video in `PPSSPPHeadless` can run faster than real time (measured ~1.6× with `--graphics=software` and no audio device: 39 frames of a 1.03 s cue went by in 0.65 s). `playExt` types a cue by `os.clock`, so in the emulator a subtitle can still be cut where a console, whose playback is paced, shows it whole. Measure subtitle typing on a PSP.
 - With a hardware renderer (OpenGL, Vulkan, the usual setting of PPSSPP) the screen is not written back to the emulated video memory, so anything that reads it gets old data:
   - `LUA.screenshot` returns a stale picture, so test screenshots need `--graphics=software`.
   - `Image.fromScreen` returns an old frame. Keep a picture you need in RAM, and test such code on `--graphics=gles` too.
