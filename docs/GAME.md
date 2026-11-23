@@ -51,7 +51,7 @@ A choice is drawn over the last frame of the video. The engine keeps that frame 
 
 The save icon is a chest and an arrow, drawn by `drawSaveOverlay()`. Any loop that redraws the screen calls it before the flip.
 
-A save at a choice is written while the choice stands (in episode 1: right after the answer, before the answer changes anything, since the choice stands over a playing clip), and its icon is shown as in the original game: after the answer, over the next video. The choice loops call `AutoSave(N, true)`, which only marks the icon (a local of `saves.lua`: a global flag would be saved with the game), and `PMP.playExt` starts it with the video. A save at a zone shows its icon at once.
+A save at a choice is written right after the answer, and it is the clip the answer leads to (`epN_node` of that clip, with the story variables the answer set): a save made at the choice itself continued before it and lost the answer. Its icon is shown as in the original game: after the answer, over that next video. The choice loops call `AutoSave(N, true)`, which only marks the icon (a local of `saves.lua`: a global flag would be saved with the game), and `PMP.playExt` starts it with the video. When the answer ends the episode (no clip after it), the choice node is saved instead. A save at a zone shows its icon at once.
 
 ## Interactive zones
 
