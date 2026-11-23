@@ -6,6 +6,7 @@ A fan port of Minecraft: Story Mode season 1 to the PSP, built on the interactiv
 |---|---|
 | [ENGINE.md](ENGINE.md) | The engine and its full Lua API |
 | [GAME.md](GAME.md) | Story, saves, menus |
+| [AUDIO.md](AUDIO.md) | The level of the clips |
 | [LANGUAGES.md](LANGUAGES.md) | Languages and subtitles |
 | [TESTING.md](TESTING.md) | PSPLink, PPSSPP tests, known traps |
 
