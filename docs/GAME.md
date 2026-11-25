@@ -96,6 +96,12 @@ Each episode shows Start, Continue or Restart, from the keys `N_status` in `data
 
 The main menu, the episode list, the extras and the settings stand on `assets/ui/mcsm_mainmenu.pmp`. It is stopped whenever a screen needs its memory (the episode menu with its own clips, the credits, a font rebuild), and the menus go on with it where it stopped: `stopMenuVideo` keeps its frame in `MENU_VIDEO` and `safePlayMenuVideo` starts it there (`PMP.play` with a start frame, [ENGINE.md](ENGINE.md)); a menu comes out of black only once the video shows its own frame (`waitMenuVideo`). From the game (the start, "Main menu" of the pause, the end of an episode) `mainmenu.lua` runs as a new scene, and there the video and the music of the menu start from the beginning.
 
+## The text of the menus
+
+`drawBoxedText` (`assets/misc/lang.lua`) prints a line in a box: a line that fits is centred, a line that is wider than its box scrolls through it (the marquee of the settings, the extras, the episode list, the save cards, the welcome block of the main menu). The text is printed twice with a gap, so the second copy takes the place of the first one and the loop has no jump, and the letters fade out at the edges of the box.
+
+The scroll is timed by the clock, not by the frame counter of the screen: a real PSP drops frames under the video of a menu (and with a marquee drawn glyph by glyph), and a counter of frames then scrolled the text two or three times slower than on an emulator, which keeps 60 fps. The counter is still passed (`tick`) and only tells the marquee that another screen started the same text: a jump of more than 6 frames, or a counter that goes backwards, starts the scroll over from its hold.
+
 ## Videos
 
 Every video of the game is a PMP file made from the original with `pmp-cli` (the PMP command-line converter, kept outside this repository), with the same settings for all of them:
