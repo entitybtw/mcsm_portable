@@ -104,6 +104,12 @@ A screen that comes out of black draws its interface (the buttons, the text, the
 
 The scroll is timed by the clock, not by the frame counter of the screen: a real PSP drops frames under the video of a menu (and with a marquee drawn glyph by glyph), and a counter of frames then scrolled the text two or three times slower than on an emulator, which keeps 60 fps. The counter is still passed (`tick`) and only tells the marquee that another screen started the same text: a jump of more than 6 frames, or a counter that goes backwards, starts the scroll over from its hold.
 
+## The sounds of the interface
+
+`assets/sounds/ui_press.wav`, `ui_select.wav` and `ui_back.wav` are the original interface sounds of the game (Telltale's `ui_press.wav` and `ui_select.wav`, the ones `NavHelp_Button.lua` plays): the focus that moves, a button that is pressed, and a screen that is left. The extras screen plays them on a move (`ui_press`, its own channel `WAV_2`, so it stays loaded while another sound plays), on the two panels (`ui_select`) and on the close button (`ui_back`).
+
+They are 44.1 kHz 16-bit mono PCM. The PSP plays that rate as it is; `pspaalibwav.c` reads a file of any other rate by dropping samples, so a 48 kHz file loses quality and reads more of the memory card. They are attenuated to the peak of the other interface sounds (about -26 dBFS), so they sit in the same mix as `select.wav` and `click.wav`: the sources peak at 0 dBFS and the tiny speaker of the PSP would distort. The sub-bass of the original popup and window sounds (`ui_popupSplash_show`, `windowReveal`, `ui_locked`) is not used: it is below 100 Hz and the speaker of the PSP cannot play it.
+
 ## Videos
 
 Every video of the game is a PMP file made from the original with `pmp-cli` (the PMP command-line converter, kept outside this repository), with the same settings for all of them:
