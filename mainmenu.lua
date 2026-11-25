@@ -18,7 +18,6 @@ local fadeIn = nil
 local welanim = 255
 local step = -10
 local delay_time = 4000
-local c_black = Color.new(0, 0, 0)
 local cos = math.cos
 local arrowX = ARROW_X
 local arrowStep = 0
@@ -36,7 +35,6 @@ require("assets/misc/safe")
 stopMenuVideo()
 MENU_VIDEO.frame = 0
 safePlayMenuVideo("assets/ui/mcsm_mainmenu.pmp")
-waitMenuVideo()
 
 ui_enabled = true
 debugoverlay.loadSettings()
@@ -128,6 +126,12 @@ local function drawAll()
 		debugoverlay.draw()
 end
 
+-- The video decodes its first frame while the screen is black: the interface
+-- of the menu (the buttons, the text and the hints) is already drawn on that
+-- black, so it is there at once when the menu comes, instead of appearing
+-- with the picture.
+waitMenuVideo(nil, drawAll)
+
 function stop_sound(channel)
 	if sound.state(channel).state ~= "stopped" then
 		sound.stop(channel)
@@ -151,10 +155,13 @@ while true do
 	end
 
 	-- The menu comes out of black (ui_menuMain_show, or ui_keyArt_show when
-	-- it comes back from the episodes).
+	-- it comes back from the episodes). The black goes under the interface
+	-- (drawAll, below): the text and the hints are there from the first frame
+	-- of the fade, they do not appear with the picture.
 	if fade_enabled == 1 then
 		if not fadeIn then fadeIn = Fade.start(Fade.MENU_SHOW, false) end
 		fade = fadeIn:alpha()
+		if fade > 0 then Fade.cover(fade) end
 	end
 
 	if timer.time(timered) == 0 then
@@ -241,8 +248,10 @@ end
 local function comeBack(seconds)
 	fade = 255
 	-- The screen behind is black: the fade starts with the first frame of
-	-- the menu video, never with the frame of the screen left.
-	waitMenuVideo()
+	-- the menu video, never with the frame of the screen left. The interface
+	-- of the menu is drawn on that black, so the text and the hints are
+	-- already there when the picture comes.
+	waitMenuVideo(nil, drawAll)
 	fade_enabled = 1
 	if fadeIn then fadeIn:cancel() end
 	fadeIn = Fade.start(seconds, false)
@@ -295,10 +304,6 @@ end
 
 	if ui_enabled then
 		drawAll()
-	end
-
-	if fade_enabled == 1 and fade > 0 then
-		screen.filledRect(0, 0, 480, 272, c_black, 0, fade)
 	end
 
 	screen.flip()
