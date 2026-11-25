@@ -4,7 +4,7 @@
 
 **Фанатский порт Minecraft: Story Mode, сезон 1 на Sony PSP**
 
-[English version](./README.md)
+[English](./README.md) · **Русский** · [Українська](./README_UA.md) · [Deutsch](./README_DE.md) · [Español](./README_ES.md) · [Português (Brasil)](./README_PT_BR.md) · [Português (Portugal)](./README_PT_PT.md)
 
 <br>
 
@@ -17,8 +17,9 @@
 
 <br>
 
-<img src="images/reflection_menu.png" width="49%" /> <img src="images/epmenu.png" width="49%" />
-<img src="images/gameplay.jpg" width="49%" /> <img src="images/mainmenu.png" width="49%" />
+<img src="images/main_ru.jpg" width="49%" /> <img src="images/episodes_ru.jpg" width="49%" />
+<img src="images/controls_ru.jpg" width="49%" /> <img src="images/lang.jpg" width="49%" />
+<img src="images/game.jpg" width="49%" />
 
 </div>
 

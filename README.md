@@ -4,7 +4,7 @@
 
 **A fan port of Minecraft: Story Mode, Season 1 to the Sony PSP**
 
-[Русская версия](./README_RU.md)
+**English** · [Русский](./README_RU.md) · [Українська](./README_UA.md) · [Deutsch](./README_DE.md) · [Español](./README_ES.md) · [Português (Brasil)](./README_PT_BR.md) · [Português (Portugal)](./README_PT_PT.md)
 
 <br>
 
@@ -17,8 +17,9 @@
 
 <br>
 
-<img src="images/reflection_menu.png" width="49%" /> <img src="images/epmenu.png" width="49%" />
-<img src="images/gameplay.jpg" width="49%" /> <img src="images/mainmenu.png" width="49%" />
+<img src="images/main_en.jpg" width="49%" /> <img src="images/episodes_en.jpg" width="49%" />
+<img src="images/controls_en.jpg" width="49%" /> <img src="images/lang.jpg" width="49%" />
+<img src="images/game.jpg" width="49%" />
 
 </div>
 
