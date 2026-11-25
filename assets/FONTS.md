@@ -4,7 +4,7 @@ The game prints with three TrueType fonts, all in this folder. The engine
 (`intraFont`, see [ENGINE.md](../docs/ENGINE.md)) loads them, and
 `assets/misc/lang.lua` picks them by language: Latin languages (en, es, pt,
 de) get the grid font for the menus and minecraft for the subtitles, Cyrillic
-(ru, uk) get Unifont for everything. Sizes are on purpose: 8, 12 and 16 px
+(ru, ua) get Unifont for everything. Sizes are on purpose: 8, 12 and 16 px
 are the sizes where minecraft's 8 px design lands on whole pixels or on the
 1.5 px grid the prints were measured for ([LANGUAGES.md](../docs/LANGUAGES.md)).
 
@@ -12,7 +12,7 @@ are the sizes where minecraft's 8 px design lands on whole pixels or on the
 |---|---|---|---|---|
 | `mcgrid12.ttf` | 281 | 119 KB | The Latin menus and every UI line, 12 px | A build of ours from `minecraft.ttf`; the terms of that file apply |
 | `minecraft.ttf` | 282 | 22 KB | Latin subtitles at 16 px, small hints and the title at 8 px | No licence declared; a fan Cyrillic edition of the Minecraft typeface (BOGDAN Software) |
-| `unifont.ttf` | 532 | 52 KB | ru/uk: menus and subtitles at 16 px, small text at 12 px | GNU Unifont: SIL OFL-1.1 and GPL-2.0-or-later with the font embedding exception |
+| `unifont.ttf` | 532 | 52 KB | ru/ua: menus and subtitles at 16 px, small text at 12 px | GNU Unifont: SIL OFL-1.1 and GPL-2.0-or-later with the font embedding exception |
 
 `sha256`: `mcgrid12.ttf` `7829087c…`, `minecraft.ttf` `5752b2d6…`,
 `unifont.ttf` `4b20d9d0…`.
@@ -86,7 +86,7 @@ can be deleted.
    `assets/langs/` (the five are en, es, pt_br, pt_pt, de) and, if it is to
    stand in for the grid font, it must be crisp at 12 px: the sizes of the
    menus are fixed, nothing is scaled.
-3. A Cyrillic font must cover ru and uk; `IsCyrillic(code)` is the only switch
+3. A Cyrillic font must cover ru and ua; `IsCyrillic(code)` is the only switch
    between the two routes.
 4. Check the screens in PPSSPP ([TESTING.md](../docs/TESTING.md)) — and on a
    real PSP for the memory: every loaded font takes about 250 KB of the 32 MB

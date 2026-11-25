@@ -34,7 +34,7 @@ lang.json:
     code         a short id, lower case (default: the folder name)
     script       "latin" or "cyrillic": the font of the text (default latin)
     base         the language for what this one does not have (default en);
-                 any code of this folder: en, ru, es, uk, pt_br, pt_pt, ...
+                 any code of this folder: en, ru, es, ua, pt_br, pt_pt, ...
     author, version, description: for the people who make the packs
     order        the place in the list (the built-in languages use 1-6;
                  without it a language comes after them, by name)
