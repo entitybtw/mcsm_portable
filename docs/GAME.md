@@ -110,6 +110,10 @@ The scroll is timed by the clock, not by the frame counter of the screen: a real
 
 They are 44.1 kHz 16-bit mono PCM. The PSP plays that rate as it is; `pspaalibwav.c` reads a file of any other rate by dropping samples, so a 48 kHz file loses quality and reads more of the memory card. They are attenuated to the peak of the other interface sounds (about -26 dBFS), so they sit in the same mix as `select.wav` and `click.wav`: the sources peak at 0 dBFS and the tiny speaker of the PSP would distort. The sub-bass of the original popup and window sounds (`ui_popupSplash_show`, `windowReveal`, `ui_locked`) is not used: it is below 100 Hz and the speaker of the PSP cannot play it.
 
+## The volumes of the menus
+
+The music and the interface sounds of the menus read the globals `menumusic`, `pmpvideos` and `uiLevel` (`script.lua`), and the videos read `pmpvolume`; no screen reads `data.json` again. A screen that changes a volume must therefore write its global with the slider, and `saveLevels()` puts all of them back. The values are saved on the way out of `audio_video.lua` and `pause_audio_video.lua`, so a screen that restores a volume later (the extras mute the menu music on entry and restore it on close) uses what the player chose instead of the level the game started with.
+
 ## Videos
 
 Every video of the game is a PMP file made from the original with `pmp-cli` (the PMP command-line converter, kept outside this repository), with the same settings for all of them:

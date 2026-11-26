@@ -33,6 +33,12 @@ function loadLevels()
 		sav.get("settings", "uiLevel", 10)
 end
 function saveLevels(levels)
+	-- The menus read the levels from these globals, so a change must reach
+	-- them too: writing only the file left the music and the interface sounds
+	-- at the values the game started with (the default of an untouched
+	-- setting) after a screen that loaded or restored a volume.
+	menumusic, pmpvideos, uiLevel = levels[1], levels[2], levels[3]
+	pmpvolume = (tonumber(pmpvideos) or 10) * 10
 	sav.set("settings", "menumusic", levels[1])
 	sav.set("settings", "pmpvideos", levels[2])
 	sav.set("settings", "uiLevel", levels[3])
