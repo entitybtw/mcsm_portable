@@ -96,7 +96,7 @@ Each episode shows Start, Continue or Restart, from the keys `N_status` in `data
 
 The main menu, the episode list, the extras and the settings stand on `assets/ui/mcsm_mainmenu.pmp`. It is stopped whenever a screen needs its memory (the episode menu with its own clips, the credits, a font rebuild), and the menus go on with it where it stopped: `stopMenuVideo` keeps its frame in `MENU_VIDEO` and `safePlayMenuVideo` starts it there (`PMP.play` with a start frame, [ENGINE.md](ENGINE.md)); a menu comes out of black only once the video shows its own frame (`waitMenuVideo`). From the game (the start, "Main menu" of the pause, the end of an episode) `mainmenu.lua` runs as a new scene, and there the video and the music of the menu start from the beginning.
 
-A screen that comes out of black draws its interface (the buttons, the text, the hints) over the black, never under it: the fade covers the picture, so the text and the hints are on the screen from its first frame instead of appearing with the video. The same holds while the video decodes: `waitMenuVideo` takes a draw function, and the menu draws its interface on the black there too. Going to black the interface is drawn before the black and fades away with the picture.
+A fade covers the whole screen, the interface included: the black of `Fade.cover` is drawn last, over the picture, the buttons, the text and the hints, so everything goes to black and comes out of black together, whichever direction the fade takes. Nothing is drawn over a fade. While the video decodes, `waitMenuVideo` holds a plain black: the screen comes out of it as a whole with the first frame of the fade.
 
 ## The text of the menus
 

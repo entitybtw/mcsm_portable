@@ -126,11 +126,10 @@ local function drawAll()
 		debugoverlay.draw()
 end
 
--- The video decodes its first frame while the screen is black: the interface
--- of the menu (the buttons, the text and the hints) is already drawn on that
--- black, so it is there at once when the menu comes, instead of appearing
--- with the picture.
-waitMenuVideo(nil, drawAll)
+-- The video decodes its first frame while the screen is black. Nothing is
+-- drawn over that black: the menu comes out of black as a whole, the black
+-- over the interface too, so no part of the screen appears before the fade.
+waitMenuVideo(nil)
 
 function stop_sound(channel)
 	if sound.state(channel).state ~= "stopped" then
@@ -155,13 +154,11 @@ while true do
 	end
 
 	-- The menu comes out of black (ui_menuMain_show, or ui_keyArt_show when
-	-- it comes back from the episodes). The black goes under the interface
-	-- (drawAll, below): the text and the hints are there from the first frame
-	-- of the fade, they do not appear with the picture.
+	-- it comes back from the episodes). The black goes over the whole frame,
+	-- the interface too (below): everything comes out of black together.
 	if fade_enabled == 1 then
 		if not fadeIn then fadeIn = Fade.start(Fade.MENU_SHOW, false) end
 		fade = fadeIn:alpha()
-		if fade > 0 then Fade.cover(fade) end
 	end
 
 	if timer.time(timered) == 0 then
@@ -247,11 +244,10 @@ end
 -- Back from a screen opened with doFadeOut: the menu comes out of black.
 local function comeBack(seconds)
 	fade = 255
-	-- The screen behind is black: the fade starts with the first frame of
-	-- the menu video, never with the frame of the screen left. The interface
-	-- of the menu is drawn on that black, so the text and the hints are
-	-- already there when the picture comes.
-	waitMenuVideo(nil, drawAll)
+	-- The screen behind is black: the menu comes out of black with the first
+	-- frame of its video, never with the frame of the screen left. Nothing is
+	-- drawn on that black: the whole frame comes out of it with the fade.
+	waitMenuVideo()
 	fade_enabled = 1
 	if fadeIn then fadeIn:cancel() end
 	fadeIn = Fade.start(seconds, false)
@@ -304,6 +300,12 @@ end
 
 	if ui_enabled then
 		drawAll()
+	end
+
+	-- The black of the fade is drawn last, over the interface as well: a fade
+	-- covers everything on the screen, whichever direction it goes.
+	if fade_enabled == 1 and fade > 0 then
+		Fade.cover(fade)
 	end
 
 	screen.flip()
