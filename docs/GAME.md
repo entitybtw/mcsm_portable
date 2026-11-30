@@ -98,6 +98,8 @@ The main menu, the episode list, the extras and the settings stand on `assets/ui
 
 A fade covers the whole screen, the interface included: the black of `Fade.cover` is drawn last, over the picture, the buttons, the text and the hints, so everything goes to black and comes out of black together, whichever direction the fade takes. Nothing is drawn over a fade. While the video decodes, `waitMenuVideo` holds a plain black: the screen comes out of it as a whole with the first frame of the fade.
 
+The welcome block at the bottom right (`drawWelcome` in `mainmenu.lua`) blinks: it fades out and in again every few seconds, and the plate, the border and the text fade as one piece, so the text is never left over the picture after the plate has gone. At the bottom of the blink nothing of it is drawn; after 26 s of the menu it is gone for good.
+
 An episode chosen in the episode list of the main menu takes the list itself to black as one piece (`assets/misc/episodes_popup.lua`), and the episode menu fades in from that black: the main menu is not shown again between the two. The list tells `mainmenu.lua` that the screen is already black (`black = true`), and `doFadeOut` skips its own fade then.
 
 ## The text of the menus

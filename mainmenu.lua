@@ -15,9 +15,16 @@ local ARROW_SPEED = 0.1
 local fade = 255
 -- The fade of the menu out of black (assets/misc/fade.lua).
 local fadeIn = nil
+-- The welcome block blinks: it fades to nothing and back every few seconds,
+-- as in the game. The plate, its border and the text fade as ONE piece (see
+-- `drawWelcome`), so the text is never left hanging on the picture after the
+-- plate has gone. At the bottom of the blink the block is fully gone: alpha 0
+-- and not drawn at all (`drawAll`). After 26 s of the menu it goes for good;
+-- the flag keeps the stopped pulse timer from bringing it back.
 local welanim = 255
 local step = -10
 local delay_time = 4000
+local welcomeHidden = false
 local cos = math.cos
 local arrowX = ARROW_X
 local arrowStep = 0
@@ -84,12 +91,18 @@ local WEL_TEXT_W = WEL.w - 12
 local WEL_TOP = WEL.y + 5
 
 local function drawWelcome(welcolor, alpha)
-	screen.filledRect(WEL.x, WEL.y - 1, WEL.w, 1, Color.new(255, 255, welcolor), 0, alpha - 55)
-	screen.filledRect(WEL.x, WEL.y + WEL.h - 1, WEL.w, 1, Color.new(255, 255, welcolor), 0, alpha - 55)
-	screen.filledRect(WEL.x - 1, WEL.y, 1, WEL.h, Color.new(255, 255, welcolor), 0, alpha - 55)
-	screen.filledRect(WEL.x + WEL.w - 1, WEL.y, 1, WEL.h, Color.new(255, 255, welcolor), 0, alpha - 55)
+	-- The plate keeps its share of the alpha (155 of 255, the border 200) and
+	-- fades together with the text. A fixed `alpha - 100` made the plate go
+	-- before the text, so at the bottom of the blink the text hung on the
+	-- picture on its own.
+	local plateA = math.floor(alpha * 155 / 255)
+	local borderA = math.floor(alpha * 200 / 255)
+	screen.filledRect(WEL.x, WEL.y - 1, WEL.w, 1, Color.new(255, 255, welcolor), 0, borderA)
+	screen.filledRect(WEL.x, WEL.y + WEL.h - 1, WEL.w, 1, Color.new(255, 255, welcolor), 0, borderA)
+	screen.filledRect(WEL.x - 1, WEL.y, 1, WEL.h, Color.new(255, 255, welcolor), 0, borderA)
+	screen.filledRect(WEL.x + WEL.w - 1, WEL.y, 1, WEL.h, Color.new(255, 255, welcolor), 0, borderA)
 
-	screen.filledRect(WEL.x, WEL.y, WEL.w, WEL.h, Color.new(74, 125, 110), 0, alpha - 100)
+	screen.filledRect(WEL.x, WEL.y, WEL.w, WEL.h, Color.new(74, 125, 110), 0, plateA)
 
 	-- The two texts of the block. The first one is on the top, the second
 	-- one is on the bottom of the block, and both are aligned to the left
@@ -119,7 +132,9 @@ local function drawAll()
 
 		local welcolor = welsel and 183 or 255
 
-		drawWelcome(welcolor, welanim)
+		if welanim > 0 then
+			drawWelcome(welcolor, welanim)
+		end
 
 		-- Bottom hint: cross = select (aligned with text)
 		drawHintRow({ { "cross", ui.select } }, HINT_LEFT_X)
@@ -169,19 +184,26 @@ while true do
 		timer.start(welanim_duration)
 	end
 
-	if timer.time(welanim_duration) >= 26000 then
+	if not welcomeHidden and timer.time(welanim_duration) >= 26000 then
+		-- The welcome block has had its 26 s of the menu. Its timer is
+		-- stopped, and the flag keeps the pulse below from stepping on the
+		-- stopped value and starting the block again.
+		welcomeHidden = true
 		welanim = 0
+		welsel = false
 		timer.stop(timered)
 	end
 
-	if timer.time(timered) >= delay_time then
+	if not welcomeHidden and timer.time(timered) >= delay_time then
 		welanim = welanim + step
 		if welanim >= 255 then
 			welanim = 255
 			step = -10
 			timer.reset(timered)
-		elseif welanim <= 1 then
-			welanim = 1
+		elseif welanim <= 0 then
+			-- 0, not 1: the bottom of the blink is a block that is not on the
+			-- screen at all, not a faint plate with readable text.
+			welanim = 0
 			step = 10
 			timer.reset(timered)
 		end
