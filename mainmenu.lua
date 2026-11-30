@@ -218,15 +218,19 @@ while true do
 		arrowStep = 0
 	end
 
-local function doFadeOut()
-	-- The menu goes to black (ui_keyArt_hide).
+local function doFadeOut(alreadyBlack)
+	-- The menu goes to black (ui_keyArt_hide). A screen that already faded
+	-- itself to black (the episode popup, on the way to the episode menu)
+	-- leaves the menu behind it black, so there is nothing more to fade.
 	if fadeIn then fadeIn:cancel() end
-	Fade.run(Fade.KEYART_HIDE, function()
-		if PMP.getFrame(videoFrame) then
-			Image.draw(videoFrame, 0, 0)
-		end
-		drawAll()
-	end, true)
+	if not alreadyBlack then
+		Fade.run(Fade.KEYART_HIDE, function()
+			if PMP.getFrame(videoFrame) then
+				Image.draw(videoFrame, 0, 0)
+			end
+			drawAll()
+		end, true)
+	end
 	fade = 255
 	-- The video of the menu is stopped: the engine frees the texture of its
 	-- frame, so the memory is not eaten by the menus that are opened again.
@@ -234,7 +238,10 @@ local function doFadeOut()
 	System.GC()
 	LUA.sleep(200)
 	fade_enabled = 0
-	sound.playEasy("assets/sounds/click.wav", sound.WAV_1, false, false, uiLevel * 10)
+	-- The popup already played its click when the episode was chosen.
+	if not alreadyBlack then
+		sound.playEasy("assets/sounds/click.wav", sound.WAV_1, false, false, uiLevel * 10)
+	end
 	ui_enabled = false
 	screen.flip()
 	menuTransition(11)
@@ -275,7 +282,7 @@ end
 				local choice = dofile("assets/misc/episodes_popup.lua")
 				if choice and choice.action == "start" then
 					wr("lastep", tostring(choice.episode))
-					doFadeOut()
+					doFadeOut(choice.black)
 					local epmenu = dofile("assets/ui/epmenu/epmenu.lua")
 					if epmenu == 1 then
 						break
