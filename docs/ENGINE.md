@@ -257,7 +257,7 @@ Times are in milliseconds.
 | `System.LoadData([cleanBG], [bgpath])`, `System.DeleteData([cleanBG], [bgpath])` | |
 | `System.AutoSave(data, subTitle, description, ebootPath, folder, [icon0])`, `System.AutoLoad(folder)` | |
 
-**USB**: `System.USB.activate()`, `System.USB.deactivate()`, `System.USB.getState()`.
+**USB**: `System.USB.activate()`, `System.USB.deactivate()`, `System.USB.getState()`; not used by the game. The USB storage modules of `flash0:/kd` load on the first `activate()`, not at the start: a PPSSPP that holds the real firmware modules crashes in `semawm.prx`.
 
 ## math
 
