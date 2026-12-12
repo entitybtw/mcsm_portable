@@ -62,11 +62,11 @@
 
 ## Спільнота
 
-### Stoat (основна)
+### Stoat
 
 [![Join on Stoat](https://img.shields.io/badge/join%20on-Stoat-8b5cf6)](https://stoat.entitybtw.ru/invite/b2ATGEb9)
 
-Спільнота проєкту живе в **Stoat**: новини, релізи, повідомлення про помилки та спілкування.
+Спільнота проєкту живе в **Stoat** і **Discord**: новини, релізи, повідомлення про помилки та спілкування.
 
 Stoat — це месенджер з відкритим кодом, дуже схожий на Discord: сервери, канали, голосові чати, ролі, усе прямо в браузері або в застосунку. Наш сервер працює на власному інстансі — це форк Stoat, у якому все те саме, а багато помилок виправлено. Що варто знати:
 
@@ -75,11 +75,11 @@ Stoat — це месенджер з відкритим кодом, дуже с�
 - **Де користуватися.** У браузері, нічого не встановлюючи, або в десктопному клієнті [stoat-desktop](https://git.entitybtw.ru/entitybtw/stoat-desktop). Мобільний клієнт, [stoatgram](https://git.entitybtw.ru/entitybtw/stoatgram), у розробці.
 - **Джерела інстансу** відкриті: [git.entitybtw.ru/entitybtw/stoat-selfhosted](https://git.entitybtw.ru/entitybtw/stoat-selfhosted)
 
-### Discord (покинутий)
+### Discord
 
-[![Discord](https://img.shields.io/badge/Discord-abandoned-57606a)](https://discord.gg/5R7YEe4q2G)
+[![Join on Discord](https://img.shields.io/badge/join%20on-Discord-5865f2)](https://discord.gg/5R7YEe4q2G)
 
-Старий сервер Discord більше не ведеться, нового там не з'являється; приходьте в Stoat. Він залишається відкритим як архів: https://discord.gg/5R7YEe4q2G
+Сервер Discord знову працює: там ті самі новини та релізи, що й у Stoat, обирайте, де зручніше: https://discord.gg/5R7YEe4q2G
 
 ## Розробникам
 

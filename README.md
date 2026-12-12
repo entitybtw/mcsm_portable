@@ -62,11 +62,11 @@ Clone the repository with [Git LFS](https://git-lfs.com/) installed and run `git
 
 ## Community
 
-### Stoat (main)
+### Stoat
 
 [![Join on Stoat](https://img.shields.io/badge/join%20on-Stoat-8b5cf6)](https://stoat.entitybtw.ru/invite/b2ATGEb9)
 
-The community of the project lives on **Stoat**: news, releases, bug reports and talk.
+The community of the project lives on **Stoat** and **Discord**: news, releases, bug reports and talk.
 
 Stoat is an open-source chat app, much like Discord: servers, channels, voice, roles, all in the browser or in an app. Our server runs on its own instance, a fork of Stoat with the same features and many bugs fixed. A few things to know:
 
@@ -75,11 +75,11 @@ Stoat is an open-source chat app, much like Discord: servers, channels, voice, r
 - **Where to use it.** In the browser, nothing to install; or in the desktop client, [stoat-desktop](https://git.entitybtw.ru/entitybtw/stoat-desktop). A mobile client, [stoatgram](https://git.entitybtw.ru/entitybtw/stoatgram), is in development.
 - **The source of the instance** is open: [git.entitybtw.ru/entitybtw/stoat-selfhosted](https://git.entitybtw.ru/entitybtw/stoat-selfhosted)
 
-### Discord (abandoned)
+### Discord
 
-[![Discord](https://img.shields.io/badge/Discord-abandoned-57606a)](https://discord.gg/5R7YEe4q2G)
+[![Join on Discord](https://img.shields.io/badge/join%20on-Discord-5865f2)](https://discord.gg/5R7YEe4q2G)
 
-The old Discord server is no longer kept up and nothing new is posted there; come to Stoat instead. It stays open for history: https://discord.gg/5R7YEe4q2G
+The project's Discord server is active again, with the same news and releases as Stoat; choose whichever suits you: https://discord.gg/5R7YEe4q2G
 
 ## For developers
 
